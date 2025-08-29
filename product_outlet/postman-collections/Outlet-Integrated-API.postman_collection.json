@@ -1,0 +1,252 @@
+{
+  "info": {
+    "name": "Outlet Integrated API",
+    "description": "Complete outlet management API with relationships",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1/outlets-integrated"
+    },
+    {
+      "key": "outletId",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Outlets CRUD",
+      "item": [
+        {
+          "name": "Create Outlet",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/outlets",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Green Valley Organic Store\",\n  \"description\": \"Premium organic products store\",\n  \"address\": \"123 Main Street, Nairobi\",\n  \"region\": \"Nairobi\",\n  \"county\": \"Nairobi County\",\n  \"subCounty\": \"Westlands\",\n  \"ward\": \"Parklands\",\n  \"zone\": \"Zone A\",\n  \"latitude\": -1.2921,\n  \"longitude\": 36.8219,\n  \"type\": \"retail\",\n  \"certifications\": [\"organic\", \"fair-trade\"],\n  \"contactEmail\": \"info@greenvalley.com\",\n  \"isVerified\": false,\n  \"status\": \"active\",\n  \"location\": {\n    \"type\": \"Point\",\n    \"coordinates\": [36.8219, -1.2921]\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Outlets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Outlet by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets/{{outletId}}"
+          }
+        },
+        {
+          "name": "Update Outlet",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/outlets/{{outletId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Green Valley Store\",\n  \"description\": \"Updated premium organic products store\",\n  \"region\": \"Nairobi\",\n  \"contactEmail\": \"updated@greenvalley.com\",\n  \"isVerified\": true,\n  \"status\": \"active\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Outlet",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/outlets/{{outletId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Outlets with Relations",
+      "item": [
+        {
+          "name": "Create Outlet with Relations",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/outlets-with-relations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outlet\": {\n    \"name\": \"Complete Organic Store\",\n    \"description\": \"Full service organic outlet\",\n    \"address\": \"456 Organic Avenue, Mombasa\",\n    \"region\": \"Coast\",\n    \"county\": \"Mombasa County\",\n    \"type\": \"retail\",\n    \"contactEmail\": \"info@completeorganic.com\",\n    \"location\": {\n      \"type\": \"Point\",\n      \"coordinates\": [39.6682, -4.0435]\n    }\n  },\n  \"contacts\": [\n    {\n      \"contact_type\": \"phone\",\n      \"contact_value\": \"+254712345678\"\n    }\n  ],\n  \"locations\": [\n    {\n      \"address_line_1\": \"456 Organic Avenue\",\n      \"city\": \"Mombasa\",\n      \"postal_code\": \"80100\",\n      \"country\": \"Kenya\"\n    }\n  ],\n  \"operatingHours\": [\n    {\n      \"day_of_week\": \"monday\",\n      \"opening_time\": \"09:00\",\n      \"closing_time\": \"18:00\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Outlets with Relations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets-with-relations?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Outlet with All Relations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets-with-relations/{{outletId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spatial Operations",
+      "item": [
+        {
+          "name": "Find Nearby Outlets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets/nearby?lat=40.7128&lng=-74.0060&radius=5"
+          }
+        },
+        {
+          "name": "Find Outlets in Bounds",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets/in-bounds?swLat=40.7000&swLng=-74.0200&neLat=40.7500&neLng=-73.9800"
+          }
+        },
+        {
+          "name": "Get Outlet Clusters",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets/clusters?swLat=40.7000&swLng=-74.0200&neLat=40.7500&neLng=-73.9800"
+          }
+        },
+        {
+          "name": "Geocode Address",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/outlets/geocode",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"789 Uhuru Highway, Nairobi, Kenya\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Availability",
+      "item": [
+        {
+          "name": "Create Product Availability",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/product-availability",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outlet_id\": \"{{outletId}}\",\n  \"product_id\": \"{{productId}}\",\n  \"price\": 29.99,\n  \"stock_status\": \"in_stock\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Link Product to Outlet",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/outlets/{{outletId}}/products/{{productId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 24.99,\n  \"stock_status\": \"in_stock\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Products by Outlet",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets/{{outletId}}/products"
+          }
+        },
+        {
+          "name": "Get Outlets by Product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}/outlets"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Outlet Relations Management",
+      "item": [
+        {
+          "name": "Add Contact",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/outlets/{{outletId}}/contacts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contact_type\": \"phone\",\n  \"contact_value\": \"+1987654321\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Add Location",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/outlets/{{outletId}}/locations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address_line_1\": \"456 Oak Avenue\",\n  \"city\": \"Los Angeles\",\n  \"state\": \"CA\",\n  \"postal_code\": \"90210\",\n  \"country\": \"USA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Add Review",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/outlets/{{outletId}}/reviews",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"rating\": 5,\n  \"title\": \"Excellent service\",\n  \"comment\": \"Great products and friendly staff\",\n  \"status\": \"approved\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Business Operations",
+      "item": [
+        {
+          "name": "Get Outlet with Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets/{{outletId}}/with-products"
+          }
+        },
+        {
+          "name": "Search Outlets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets/search?page=1&limit=10&location[lat]=40.7128&location[lng]=-74.0060&radius=10"
+          }
+        },
+        {
+          "name": "Get Outlet Analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/outlets/{{outletId}}/analytics"
+          }
+        }
+      ]
+    }
+  ]
+}

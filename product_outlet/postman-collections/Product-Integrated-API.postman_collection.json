@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "Product Integrated API",
+    "description": "Complete product management API with relationships",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1/products-integrated"
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "attributeId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Products CRUD",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Organic Quinoa\",\n  \"description\": \"Premium organic quinoa from Peru\",\n  \"short_description\": \"High-protein superfood grain\",\n  \"certification_status\": \"certified\",\n  \"certification_body\": \"USDA Organic\",\n  \"certification_id\": \"USDA-ORG-2024-001\",\n  \"certification_valid_until\": \"2025-12-31T00:00:00.000Z\",\n  \"categoryId\": \"550e8400-e29b-41d4-a716-446655440001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/products/{{productId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Premium Organic Quinoa\",\n  \"description\": \"Updated premium organic quinoa description\",\n  \"certification_status\": \"renewed\",\n  \"categoryId\": \"550e8400-e29b-41d4-a716-446655440001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Categories",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Organic Grains\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/categories"
+          }
+        },
+        {
+          "name": "Get Category by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/categories/{{categoryId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Premium Organic Grains\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/categories/{{categoryId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Attributes",
+      "item": [
+        {
+          "name": "Create Attribute",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/attributes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Weight\",\n  \"slug\": \"weight\",\n  \"type\": \"number\",\n  \"unit\": \"kg\",\n  \"is_required\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Attributes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/attributes"
+          }
+        },
+        {
+          "name": "Get Attribute by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/attributes/{{attributeId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Attribute Values",
+      "item": [
+        {
+          "name": "Create Attribute Value",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/attribute-values",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"{{productId}}\",\n  \"attribute_id\": \"{{attributeId}}\",\n  \"value\": \"1.5\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Attribute Values by Product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}/attribute-values"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Variants",
+      "item": [
+        {
+          "name": "Create Variant",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/variants",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"{{productId}}\",\n  \"name\": \"500g Package\",\n  \"sku\": \"ORG-QUINOA-500G\",\n  \"price\": 12.99,\n  \"weight\": 0.5,\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Variants by Product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}/variants"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product-Outlet Relationships",
+      "item": [
+        {
+          "name": "Get Product with Outlets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}/with-outlets"
+          }
+        },
+        {
+          "name": "Get Outlets by Product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/{{productId}}/outlets"
+          }
+        }
+      ]
+    }
+  ]
+}

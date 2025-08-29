@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Legacy APIs (Backward Compatibility)",
+    "description": "Original API endpoints for backward compatibility",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Legacy Products",
+      "item": [
+        {
+          "name": "Create Product (Legacy)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Legacy Product\",\n  \"description\": \"Product via legacy endpoint\",\n  \"certification_status\": \"pending\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Products (Legacy)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products?page=1&pageSize=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Legacy Product Categories",
+      "item": [
+        {
+          "name": "Create Category (Legacy)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/product-categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Legacy Category\",\n  \"description\": \"Category via legacy endpoint\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Categories (Legacy)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/product-categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Legacy Outlets",
+      "item": [
+        {
+          "name": "Create Outlet (Legacy)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/map/outlets",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Legacy Outlet\",\n  \"description\": \"Outlet via legacy endpoint\",\n  \"outlet_type\": \"retail\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Outlets (Legacy)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/map/outlets"
+          }
+        }
+      ]
+    }
+  ]
+}
